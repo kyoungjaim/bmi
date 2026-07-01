@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>BMI 측정기</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #fff59d;
+    font-family: "Segoe UI", sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* 상단 제목 */
+  h1 {
+    margin-top: 25px;
+    font-size: 40px;
+    color: #2e2e2e;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+  }
+
+  /* 카드 */
+  .card {
+    background: white;
+    padding: 25px;
+    width: 320px;
+    border-radius: 16px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    text-align: center;
+  }
+
+  input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    opacity: 0.9;
+  }
+
+  #result {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: left;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  /* 하단 이름 */
+  .name {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #2b2b2b;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>BMI 측정기</h1>
+
+<div class="card">
+  <input type="number" id="height" placeholder="키 (cm)">
+  <input type="number" id="weight" placeholder="몸무게 (kg)">
+  <button onclick="calcBMI()">BMI 계산하기</button>
+
+  <div id="result"></div>
+</div>
+
+<div class="name">임 경 자</div>
+
+<script>
+function calcBMI() {
+  let h = document.getElementById("height").value;
+  let w = document.getElementById("weight").value;
+
+  if (!h || !w) {
+    document.getElementById("result").innerHTML =
+      "키와 몸무게를 정확하게 입력해주세요.";
+    return;
+  }
+
+  let heightM = h / 100;
+  let bmi = w / (heightM * heightM);
+
+  let status = "";
+  let plan = "";
+
+  if (bmi < 18.5) {
+    status = "저체중";
+    plan =
+      "현재 저체중 상태입니다. 하루 3끼를 규칙적으로 섭취하고 아침 식사를 절대 거르지 마세요. 단백질(계란, 닭가슴살, 두부)과 탄수화물을 균형 있게 섭취해야 합니다.\n\n" +
+      "■ 1주일 식단: 밥+고기+채소 중심 식사, 우유/요거트 매일 1회, 견과류 간식 추가\n" +
+      "■ 1주 운동: 월/수/금 근력운동(스쿼트, 팔굽혀펴기), 화/목 가벼운 걷기 30분, 주말 휴식";
+  } 
+  else if (bmi < 23) {
+    status = "정상";
+    plan =
+      "현재 정상 체중입니다. 좋은 상태를 유지하세요. 규칙적인 생활과 균형 잡힌 식단이 가장 중요합니다.\n\n" +
+      "■ 1주일 식단: 아침-샐러드/계란, 점심-균형식, 저녁-가벼운 식사 유지\n" +
+      "■ 1주 운동: 월/수/금 걷기 30~40분, 화/목 스트레칭, 주말 가벼운 등산 또는 산책";
+  } 
+  else if (bmi < 25) {
+    status = "과체중";
+    plan =
+      "현재 과체중입니다. 식습관 개선이 필요합니다. 야식과 단 음료를 줄이고 활동량을 늘리세요.\n\n" +
+      "■ 1주일 식단: 저탄수화물 식단(밥 줄이고 단백질/채소 증가)\n" +
+      "■ 1주 운동: 매일 빠르게 걷기 40분, 월/수/금 근력운동, 주말 자전거 운동";
+  } 
+  else {
+    status = "비만";
+    plan =
+      "비만 상태입니다. 체계적인 관리가 필요합니다. 식단과 운동을 반드시 병행하세요.\n\n" +
+      "■ 1주일 식단: 저칼로리 식단(기름진 음식 금지, 채소/단백질 중심)\n" +
+      "■ 1주 운동: 매일 유산소 운동 60분(걷기/자전거), 주 3회 근력운동 필수";
+  }
+
+  document.getElementById("result").innerHTML =
+    "BMI 결과: " + bmi.toFixed(2) + "<br>" +
+    "판정: " + status + "<br><br>" +
+    plan;
+}
+</script>
+
+</body>
+</html>
